@@ -316,19 +316,19 @@ if all_match('target','owc-de-206')
   end
 end
 
-# Book PPN (Book Parts, Target ebook)
-if all_match('target','ebook')
+# Book PPN (Book Parts, Target KXP)
+if all_match('type','bp')
+    marc_map('773w','relation\.bookppn')
+	replace_all('relation\.bookppn','^\([^\)]+\)(.*)$','$1')
+end
+
+# Book PPN (Book Parts, Target ebooks)
+if all_match('target','ebooks')
 if all_match('type','bp')
     marc_map('773w','relation\.bookppn')
 	replace_all('relation\.bookppn','^\([^\)]+\)(.*)$','$1')
 	prepend('relation\.bookppn','EBP')
   end
-end
-
-# Book PPN (Book Parts, Target KXP)
-if all_match('type','bp')
-    marc_map('773w','relation\.bookppn')
-	replace_all('relation\.bookppn','^\([^\)]+\)(.*)$','$1')
 end
 
 # 773 JOURNAL cases
