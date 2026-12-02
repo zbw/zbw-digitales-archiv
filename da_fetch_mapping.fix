@@ -322,7 +322,7 @@ if all_match('type','bp')
 	replace_all('relation\.bookppn','^\([^\)]+\)(.*)$','$1')
 end
 
-# Book PPN (Book Parts, Target ebooks)
+# Book PPN (Book Parts, Target ebook)
 if all_match('target','ebooks')
 if all_match('type','bp')
     marc_map('773w','relation\.bookppn')
