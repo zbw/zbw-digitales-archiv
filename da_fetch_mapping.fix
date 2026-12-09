@@ -590,6 +590,11 @@ elsif all_match('isil','zdb-20-')
   marc_map('912ab','identifier\.packageid.$append')
   join_field('identifier\.packageid','|')
   set_field('collection_handle','11159/1157212')
+elsif all_match('isil','zdb-7-efb')
+  # If ISIL = zdb-7-efb
+  marc_map('912ab','identifier\.packageid.$append')
+  join_field('identifier\.packageid','|')
+  set_field('collection_handle','11159/1614607')
 #elsif all_match('isil','???')
   # PLACEHOLDER
   # If ISIL = 
