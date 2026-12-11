@@ -316,19 +316,19 @@ if all_match('target','owc-de-206')
   end
 end
 
+# Book PPN (Book Parts, Target KXP)
+if all_match('type','bp')
+    marc_map('773w','relation\.bookppn')
+	replace_all('relation\.bookppn','^\([^\)]+\)(.*)$','$1')
+end
+
 # Book PPN (Book Parts, Target ebook)
-if all_match('target','ebook')
+if all_match('target','ebooks')
 if all_match('type','bp')
     marc_map('773w','relation\.bookppn')
 	replace_all('relation\.bookppn','^\([^\)]+\)(.*)$','$1')
 	prepend('relation\.bookppn','EBP')
   end
-end
-
-# Book PPN (Book Parts, Target KXP)
-if all_match('type','bp')
-    marc_map('773w','relation\.bookppn')
-	replace_all('relation\.bookppn','^\([^\)]+\)(.*)$','$1')
 end
 
 # 773 JOURNAL cases
@@ -590,6 +590,11 @@ elsif all_match('isil','zdb-20-')
   marc_map('912ab','identifier\.packageid.$append')
   join_field('identifier\.packageid','|')
   set_field('collection_handle','11159/1157212')
+elsif all_match('isil','zdb-7-efb')
+  # If ISIL = zdb-7-efb
+  marc_map('912ab','identifier\.packageid.$append')
+  join_field('identifier\.packageid','|')
+  set_field('collection_handle','11159/1614607')
 #elsif all_match('isil','???')
   # PLACEHOLDER
   # If ISIL = 
@@ -951,6 +956,18 @@ if all_match('isil','zdb-2')
       marc_map('024[7]a','filepath')
       prepend('filepath','//zbw/metadaten/Work/ZDB-2-SWI_usw/upload/')
       append('filepath','_Book.pdf') 
+    end
+  end
+end
+
+# Extract T&F ISBN from 020a and use for value in "filepath"
+if all_match('isil','zdb-7-efb')
+  do marc_each()
+    if marc_match('035a','\(TFG\)')
+      marc_replace_all('035a', '\(TFG\)', '')
+      marc_map('035a','filepath')
+      prepend('filepath','//zbw/metadaten/Work/ZDB-7-EFB/upload/')
+      append('filepath','.pdf') 
     end
   end
 end
