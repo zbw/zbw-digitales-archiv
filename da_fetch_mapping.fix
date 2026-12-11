@@ -960,6 +960,18 @@ if all_match('isil','zdb-2')
   end
 end
 
+# Extract T&F ISBN from 020a and use for value in "filepath"
+if all_match('isil','zdb-7-efb')
+  do marc_each()
+    if marc_match('035a','\(TFG\)')
+      marc_replace_all('035a', '\(TFG\)', '')
+      marc_map('035a','filepath')
+      prepend('filepath','//zbw/metadaten/Work/ZDB-7-EFB/upload/')
+      append('filepath','.pdf') 
+    end
+  end
+end
+
 # DDC and keywords were to be included in the schema, but subsequently it was decided,
 # not to fill the fields. Therefore they are created empty as placeholders.
 set_field('subject\.ddc','')
